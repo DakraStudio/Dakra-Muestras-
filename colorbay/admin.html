@@ -132,7 +132,7 @@ const TIER={painter:"Pintor · solo Color Lab ($15)",solo:"Solo · 1 persona ($3
 function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)}
 const fmt=d=>d?new Date(d).toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"}):"—";
 const daysLeft=d=>Math.ceil((new Date(d)-new Date())/864e5);
-function loadScript(src){return new Promise((r,j)=>{const s=document.createElement("script");s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+function loadScript(src){return new Promise((r,j)=>{const s=document.createElement("script");s.src=src;s.onload=r;s.onerror=()=>j(new Error("No se pudo descargar la herramienta de conexión (cdn.jsdelivr.net)"));document.head.appendChild(s)})}
 
 function loginView(msg=""){
   $("#who").textContent="";
@@ -151,8 +151,17 @@ function notAdmin(email){
    <button class="btn btn-pri" onclick="load()">Ya lo hice, recargar</button><button class="btn btn-ghost" onclick="logout()">Salir</button></div>`;
 }
 async function logout(){await sb.auth.signOut();loginView()}
-async function load(){
-  const{data:{user}}=await sb.auth.getUser();if(!user)return loginView();
+/* Si algo falla al cargar, nunca dejar la página en blanco: decir qué pasó y dar botón para reintentar */
+const withTimeout=(p,ms,what)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error(what+" tardó demasiado en responder")),ms))]);
+function failView(err){
+  $("#main").innerHTML=`<div class="card login"><h1 style="font-size:30px">No se pudo cargar</h1><p>Revisa tu internet (prueba con wifi o con datos) y toca <b>Reintentar</b>. Si sigue igual, toca <b>Volver a entrar</b>.</p>
+   <div class="err">${esc(err&&err.message||err||"Error desconocido")}</div>
+   <button class="btn btn-pri" onclick="location.reload()">Reintentar</button>
+   <button class="btn btn-ghost" onclick="try{localStorage.removeItem('colorbay-admin-auth')}catch(e){}location.reload()">Volver a entrar</button></div>`;
+}
+async function load(){try{await load2()}catch(e){failView(e)}}
+async function load2(){
+  const{data:{user}}=await withTimeout(sb.auth.getUser(),15000,"La conexión con la nube");if(!user)return loginView();
   $("#who").innerHTML=`${esc(user.email)} · <a href="#" style="color:#fff" onclick="logout();return false">Salir</a>`;
   const{data:isA}=await sb.rpc("is_admin");if(!isA)return notAdmin(user.email);
   const{data,error}=await sb.rpc("admin_shops");if(error){$("#main").innerHTML=`<p class="err">Error: ${esc(error.message)}</p>`;return}
@@ -437,8 +446,14 @@ function renderPromos(tabs){
 
 (async()=>{
   if(!CFG.url||!CFG.key){$("#main").innerHTML=`<div class="card login"><h1 style="font-size:30px">Falta conectar la nube</h1><p>Primero hay que poner la dirección y la llave de Supabase en <b>config.js</b>.</p></div>`;return}
-  try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4/dist/umd/supabase.js")}catch(e){await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js")}
-  sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:"colorbay-admin-auth",persistSession:true,autoRefreshToken:true}});load();
+  $("#main").innerHTML=`<p class="hint" style="text-align:center;margin-top:40px">Cargando…</p>`;
+  try{
+    try{await withTimeout(loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.4/dist/umd/supabase.js"),12000,"La herramienta de conexión")}
+    catch(e){await withTimeout(loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"),12000,"La herramienta de conexión")}
+    /* lock simple: en iPhone el candado del navegador a veces se queda trabado y la sesión nunca responde */
+    sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:"colorbay-admin-auth",persistSession:true,autoRefreshToken:true,lock:async(_n,_t,fn)=>await fn()}});
+  }catch(e){return failView(e)}
+  load();
 })();
 </script>
 </body>
