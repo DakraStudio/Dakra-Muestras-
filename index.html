@@ -223,7 +223,7 @@ footer .brand{color:#fff}
     <h1><span class="t-en">Your business, <span class="glow">open online</span> even after you close.</span><span class="t-es">Tu negocio, <span class="glow">abierto en internet</span> aunque ya hayas cerrado.</span></h1>
     <p class="sub"><span class="t-en">Websites for local businesses in Tennessee, in English and Spanish, with a chat that answers your customers for you. We make you a free preview first. You only pay if you like it.</span><span class="t-es">Páginas web para negocios locales de Tennessee, en español y en inglés, con un chat que les contesta a tus clientes por ti. Primero te hacemos una muestra gratis. Solo pagas si te gusta.</span></p>
     <div class="ctas">
-      <a class="btn btn-coral" href="sms:+19312922496"><span class="t-en">Text us for a free preview</span><span class="t-es">Pide tu muestra por mensaje</span></a>
+      <a class="btn btn-coral" href="mailto:dakrastudio@gmail.com"><span class="t-en">Email us for a free preview</span><span class="t-es">Pide tu muestra por correo</span></a>
       <a class="btn btn-ghost" href="#work"><span class="t-en">See examples</span><span class="t-es">Ver ejemplos</span></a>
     </div>
     <div class="who" aria-label="Businesses we work with">
@@ -398,18 +398,17 @@ footer .brand{color:#fff}
     <div class="bub" aria-hidden="true"><span>¡Hola!</span><span>Hi!</span></div>
     <div>
       <h3>Hablamos español.</h3>
-      <p><span class="t-en">Spanish-speaking business owner? We do the whole process in Spanish, by text, and your website can speak to customers in both languages.</span><span class="t-es">¿Tu negocio es hispano? Hacemos todo el proceso en español, por mensaje, y tu página les habla a tus clientes en los dos idiomas.</span></p>
+      <p><span class="t-en">Spanish-speaking business owner? We do the whole process in Spanish, by email, and your website can speak to customers in both languages.</span><span class="t-es">¿Tu negocio es hispano? Hacemos todo el proceso en español, por correo, y tu página les habla a tus clientes en los dos idiomas.</span></p>
     </div>
-    <a class="btn btn-ink" href="sms:+19312922496"><span class="t-en">Escríbenos</span><span class="t-es">Escríbenos</span></a>
+    <a class="btn btn-ink" href="mailto:dakrastudio@gmail.com"><span class="t-en">Escríbenos</span><span class="t-es">Escríbenos</span></a>
   </div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
   <h2><span class="t-en">Want to see your new website?</span><span class="t-es">¿Quieres ver tu nueva página?</span></h2>
-  <p class="lead"><span class="t-en">Text us your business name and city. We'll reply with a free preview, chat included. Got a quick question? Ask the chat at the bottom right.</span><span class="t-es">Mándanos por mensaje el nombre de tu negocio y tu ciudad. Te respondemos con una muestra gratis, con chat incluido. ¿Una duda rápida? Pregúntale al chat de abajo a la derecha.</span></p>
+  <p class="lead"><span class="t-en">Email us your business name and city. We'll reply with a free preview, chat included. Got a quick question? Ask the chat at the bottom right.</span><span class="t-es">Mándanos por correo el nombre de tu negocio y tu ciudad. Te respondemos con una muestra gratis, con chat incluido. ¿Una duda rápida? Pregúntale al chat de abajo a la derecha.</span></p>
   <div class="ctas">
-    <a class="btn btn-coral" href="sms:+19312922496"><span class="t-en">Text us · (931) 292-2496</span><span class="t-es">Mándanos mensaje · (931) 292-2496</span></a>
-    <a class="btn btn-ghost" href="mailto:dakrastudio@gmail.com?subject=Free%20website%20preview"><span class="t-en">Email us</span><span class="t-es">Escríbenos un correo</span></a>
+    <a class="btn btn-coral" href="mailto:dakrastudio@gmail.com?subject=Free%20website%20preview"><span class="t-en">Email us</span><span class="t-es">Escríbenos un correo</span></a>
   </div>
   <div><a class="mail" href="mailto:dakrastudio@gmail.com">dakrastudio@gmail.com</a></div>
 </div></section>
@@ -417,7 +416,7 @@ footer .brand{color:#fff}
 
 <footer><div class="wrap">
   <a class="brand" href="#top" style="font-size:16px"><span class="mark" style="height:32px;font-size:10px">&lt;<b style="font-size:15px">D</b>/&gt;</span>Dakra Studio</a>
-  <span>© 2026 Dakra Studio, Pulaski, Tennessee. <a href="sms:+19312922496"><span class="t-en">Text</span><span class="t-es">Mensajes</span> (931) 292-2496</a>. <a href="mailto:dakrastudio@gmail.com">dakrastudio@gmail.com</a></span>
+  <span>© 2026 Dakra Studio, Pulaski, Tennessee. <a href="mailto:dakrastudio@gmail.com">dakrastudio@gmail.com</a></span>
 </div></footer>
 
 <button class="bot-btn" id="botBtn" type="button" aria-controls="bot" aria-expanded="false"><span class="ping" aria-hidden="true"></span><span class="t-en">Questions? Chat</span><span class="t-es">¿Preguntas? Chatea</span></button>
@@ -442,7 +441,6 @@ footer .brand{color:#fff}
   const sw=document.getElementById("langSw");
   const L=()=>sw&&sw.checked?"es":"en";
   const MAIL='<a href="mailto:dakrastudio@gmail.com?subject=Free%20website%20preview">dakrastudio@gmail.com</a>';
-  const TEL='<a href="sms:+19312922496">(931) 292-2496</a>';
   const FB='https://www.facebook.com/search/top?q=Dakra%20Studio';
   const AC='https://dakrastudio.com/acuerdo/';
   const DEMO='https://dakrastudio.com/super-sabor/';
@@ -455,11 +453,11 @@ footer .brand{color:#fff}
      en:()=>"Hi! 😊 Ask me about prices, how it works, the chat assistant or how long it takes.",es:()=>"¡Hola! 😊 Pregúntame por precios, cómo trabajamos, el asistente de chat o cuánto tardamos."},
     {k:"thanks",re:/gracias|thank/i,en:()=>"You're welcome! We're here when you're ready. 🙌",es:()=>"¡Con gusto! Aquí estamos cuando quieras. 🙌"},
     {k:"who",re:/c[oó]mo te llamas|your name|eres (un |una )?(robot|bot|persona|humano|m[aá]quina)|are you (a )?(robot|bot|human|real|person)|qui[eé]n(es)? (eres|son)|who (are|is)/i,
-     en:()=>"I'm Dakra Studio's assistant, an automatic chat like the one we can add to your website. Behind me there are real people in Pulaski, TN: text us and a person answers. 🙋",
-     es:()=>"Soy el asistente de Dakra Studio, un chat automático como el que le podemos poner a tu página. Detrás hay personas reales en Pulaski, TN: si nos mandas mensaje, te contesta una persona. 🙋"},
+     en:()=>"I'm Dakra Studio's assistant, an automatic chat like the one we can add to your website. Behind me there are real people in Pulaski, TN: email us and a person answers. 🙋",
+     es:()=>"Soy el asistente de Dakra Studio, un chat automático como el que le podemos poner a tu página. Detrás hay personas reales en Pulaski, TN: si nos escribes, te contesta una persona. 🙋"},
     {k:"callq",re:/(puedo |les puedo |te puedo )?llamar|llamada|call you|phone call|can i call|hablar por tel[eé]fono/i,
-     en:()=>`We work by text message so we can explain everything clearly and in writing (prices, steps, links). Text us at ${TEL} and we'll reply as soon as possible. 📩`,
-     es:()=>`Trabajamos por mensaje de texto para explicarte todo clarito y por escrito (precios, pasos, links). Mándanos mensaje al ${TEL} y te contestamos lo antes posible. 📩`},
+     en:()=>`We work by email so we can explain everything clearly and in writing (prices, steps, links). Write to ${MAIL} and we'll reply as soon as possible. 📩`,
+     es:()=>`Trabajamos por correo para explicarte todo clarito y por escrito (precios, pasos, links). Escríbenos a ${MAIL} y te contestamos lo antes posible. 📩`},
     {k:"plan",re:/(en |varios |dos |tres |3 |2 |m[aá]s )pagos|a plazos|plazos|en partes|por partes|abonos|financ|cuotas|no (tengo|me alcanza) (el |para |todo|dinero)|no puedo pagar|payment plan|installments?|split (the )?(payment|price)|pay (it )?(in|over) (parts|time|\d)|can'?t (afford|pay)/i,
      en:()=>"We work with two payments only: 50% to start and the other 50% when your website is live and you like it. That way you never pay the full price up front, and the free preview lets you see it before paying anything. 🤝",
      es:()=>"Trabajamos solo con dos pagos: 50% para empezar y el otro 50% cuando tu página ya esté publicada y te guste. Así nunca pagas todo por adelantado, y con la muestra gratis la ves antes de pagar nada. 🤝"},
@@ -485,11 +483,11 @@ footer .brand{color:#fff}
      en:()=>"Nobody can honestly guarantee first place on Google. We build your website ready for Google (fast, with your city and services), and with your Google Business Profile ($50) it's easier for people nearby to find you. 🔎",
      es:()=>"Nadie puede garantizar honestamente el primer lugar en Google. Hacemos tu página lista para Google (rápida, con tu ciudad y servicios), y con tu perfil de Google ($50) es más fácil que te encuentren los de tu zona. 🔎"},
     {k:"orders",re:/pedidos en l[ií]nea|vender en l[ií]nea|tienda en l[ií]nea|cobrar en l[ií]nea|carrito|doordash|uber ?eats|square|clover|online (orders|store|shop)|sell online|e-?commerce/i,
-     en:()=>"If you already use an online ordering or payment system (DoorDash, Square, Clover, etc.), we put the button on your website. A full online store is quoted separately: text us what you need. 🛒",
-     es:()=>"Si ya usas un sistema de pedidos o pagos en línea (DoorDash, Square, Clover, etc.), le ponemos el botón en tu página. Una tienda en línea completa se cotiza aparte: mándanos mensaje con lo que necesitas. 🛒"},
+     en:()=>"If you already use an online ordering or payment system (DoorDash, Square, Clover, etc.), we put the button on your website. A full online store is quoted separately: email us what you need. 🛒",
+     es:()=>"Si ya usas un sistema de pedidos o pagos en línea (DoorDash, Square, Clover, etc.), le ponemos el botón en tu página. Una tienda en línea completa se cotiza aparte: escríbenos con lo que necesitas. 🛒"},
     {k:"edit",re:/yo (mismo|misma) (la )?(cambi|edit|actualiz)|puedo (cambiar|editar|actualizar)|c[oó]mo (la )?(cambio|actualizo)|edit it myself|can i (change|edit|update)/i,
-     en:()=>"You don't need to touch anything: just text us what you want changed. The first month after launch, small changes are free; after that, maintenance is $25 a month or we quote the change. ✍️",
-     es:()=>"No tienes que tocar nada: nos mandas mensaje con lo que quieres cambiar. El primer mes después de publicar, los cambios pequeños son gratis; después, el mantenimiento cuesta $25 al mes o te cotizamos el cambio. ✍️"},
+     en:()=>"You don't need to touch anything: just email us what you want changed. The first month after launch, small changes are free; after that, maintenance is $25 a month or we quote the change. ✍️",
+     es:()=>"No tienes que tocar nada: nos escribes lo que quieres cambiar. El primer mes después de publicar, los cambios pequeños son gratis; después, el mantenimiento cuesta $25 al mes o te cotizamos el cambio. ✍️"},
     {k:"types",re:/qu[eé] (tipo|clase) de negocio|trabajan con|para (qu[eé]|cualquier) negocio|restaurante|taller|food truck|tienda|sal[oó]n|barber|limpieza|construcci|what (kind|type) of business|do you work with/i,
      en:()=>"We work with all kinds of local businesses: restaurants and food trucks, auto shops, stores, salons and barbershops, cleaning, lawn care, construction and more. If you have customers, a website helps. 🏪",
      es:()=>"Trabajamos con todo tipo de negocios locales: restaurantes y food trucks, talleres, tiendas, salones y barberías, limpieza, jardinería, construcción y más. Si tienes clientes, una página te ayuda. 🏪"},
@@ -497,14 +495,14 @@ footer .brand{color:#fff}
      en:()=>"Yes, we send you a receipt by message for every payment, with the date, amount and remaining balance. 🧾",
      es:()=>"Sí, te mandamos un recibo por mensaje en cada pago, con la fecha, el monto y lo que queda pendiente. 🧾"},
     {k:"replytime",re:/cu[aá]ndo (me )?(contestan|responden)|horario de (ustedes|atenci[oó]n)|fin de semana|weekend|when do you (answer|reply)|business hours/i,
-     en:()=>`We answer messages every day and usually reply the same day. This chat answers instantly, 24/7. Text us at ${TEL}. ⏰`,
-     es:()=>`Contestamos mensajes todos los días y normalmente el mismo día. Este chat responde al instante, a cualquier hora. Mándanos mensaje al ${TEL}. ⏰`},
+     en:()=>`We answer messages every day and usually reply the same day. This chat answers instantly, 24/7. Write to ${MAIL}. ⏰`,
+     es:()=>`Contestamos mensajes todos los días y normalmente el mismo día. Este chat responde al instante, a cualquier hora. Escríbenos a ${MAIL}. ⏰`},
     {k:"chat",re:/chat|asistente|bot|assistant|contest[ae] solo|responde solo|answers? (by itself|automatically)/i,
      en:()=>`A chat assistant like this one answers your customers day and night, in English and Spanish: hours, location, menu or services, prices. If it doesn't know something, it sends them to call you. It's optional: $35 a month, setup included. Try a real example: ${a(DEMO,"Super Sabor preview")} 🤖`,
      es:()=>`Un asistente como este les contesta a tus clientes de día y de noche, en español e inglés: horario, ubicación, menú o servicios, precios. Si algo no lo sabe, los manda a llamarte. Es opcional: $35 al mes, con instalación incluida. Prueba un ejemplo real: ${a(DEMO,"muestra de Super Sabor")} 🤖`},
     {k:"preview",re:/muestra|gratis|free|preview|prueba|sample|quiero (una|mi) p[aá]gina|i want a website/i,
-     en:()=>`Text your business name and city to ${TEL} or send it to ${MAIL}. We'll make a free preview of your website, with its own chat assistant, so you can try it on your phone before paying anything. 🎁`,
-     es:()=>`Mándanos por mensaje el nombre de tu negocio y tu ciudad al ${TEL} o escríbenos a ${MAIL}. Te hacemos una muestra gratis de tu página, con su propio asistente de chat, para que la pruebes en tu celular antes de pagar nada. 🎁`},
+     en:()=>`Send your business name and city to ${MAIL}. We'll make a free preview of your website, with its own chat assistant, so you can try it on your phone before paying anything. 🎁`,
+     es:()=>`Mándanos el nombre de tu negocio y tu ciudad a ${MAIL}. Te hacemos una muestra gratis de tu página, con su propio asistente de chat, para que la pruebes en tu celular antes de pagar nada. 🎁`},
     {k:"domain",re:/dominio|domain|\.com|nombre propio/i,
      en:()=>"Your own domain (like yourbusiness.com) costs about $12–20 a year, at cost. We buy it with your payment and it's renewed every year. 🌐",
      es:()=>"Tu dominio propio (como tunegocio.com) cuesta unos $12–20 al año, al costo. Lo compramos con tu pago y se renueva cada año. 🌐"},
@@ -544,14 +542,14 @@ footer .brand{color:#fff}
     {k:"lang",re:/ingl[eé]s|espa[ñn]ol|english|spanish|hablan|idioma|language/i,
      en:()=>"We work with you in English or Spanish, and your website can speak to customers in both. 🗣️",es:()=>"Te atendemos en español o en inglés, y tu página les puede hablar a tus clientes en los dos idiomas. 🗣️"},
     {k:"person",re:/persona|humano|hablar con|contact|correo|email|tel[eé]fono|n[uú]mero|human|person|someone|phone|call|mensaje/i,
-     en:()=>`Text us at ${TEL}, write to ${MAIL} or message our Facebook page. We work by text so we can explain everything clearly in writing, and we usually reply the same day. 📩`,es:()=>`Mándanos mensaje de texto al ${TEL}, escríbenos a ${MAIL} o por mensaje a nuestra página de Facebook. Trabajamos por mensaje para explicarte todo clarito y por escrito, y normalmente contestamos el mismo día. 📩`}
+     en:()=>`Write to ${MAIL} or message our Facebook page. We work in writing so we can explain everything clearly in writing, and we usually reply the same day. 📩`,es:()=>`Escríbenos a ${MAIL} o por mensaje a nuestra página de Facebook. Trabajamos por mensaje para explicarte todo clarito y por escrito, y normalmente contestamos el mismo día. 📩`}
   ];
   const CHIPS={
     en:[["price","Prices"],["how","How it works"],["chat","Chat assistant"],["preview","Free preview"],["time","How long?"],["pay","How do I pay?"],["include","What's included?"],["domain","Domain"],["work","Examples"],["person","Contact"]],
     es:[["price","Precios"],["how","Cómo trabajamos"],["chat","Asistente de chat"],["preview","Muestra gratis"],["time","¿Cuánto tardan?"],["pay","¿Cómo pago?"],["include","¿Qué incluye?"],["domain","Dominio"],["work","Ejemplos"],["person","Contacto"]]
   };
-  const TXT={en:{hi:"Hi! 👋 I'm Dakra Studio's assistant. Tap a question or type your own, like \"how much is a website?\"",ph:"Type your question…",fb:`I don't know that one yet 😅. Text us at ${TEL} or write to ${MAIL} and a person will gladly help.`},
-             es:{hi:"¡Hola! 👋 Soy el asistente de Dakra Studio. Toca una pregunta o escribe la tuya, por ejemplo \"¿cuánto cuesta una página?\"",ph:"Escribe tu pregunta…",fb:`Esa no me la sé todavía 😅. Mándanos mensaje al ${TEL} o escríbenos a ${MAIL} y una persona te ayuda con gusto.`}};
+  const TXT={en:{hi:"Hi! 👋 I'm Dakra Studio's assistant. Tap a question or type your own, like \"how much is a website?\"",ph:"Type your question…",fb:`I don't know that one yet 😅. Write to ${MAIL} and a person will gladly help.`},
+             es:{hi:"¡Hola! 👋 Soy el asistente de Dakra Studio. Toca una pregunta o escribe la tuya, por ejemplo \"¿cuánto cuesta una página?\"",ph:"Escribe tu pregunta…",fb:`Esa no me la sé todavía 😅. Escríbenos a ${MAIL} y una persona te ayuda con gusto.`}};
   function answer(q,k){
     const l=L();
     if(k){const it=INTENTS.find(i=>i.k===k);return it?it[l]():TXT[l].fb}
@@ -595,8 +593,8 @@ footer .brand{color:#fff}
   const MS={es:"Quiero mi muestra gratis · Dakra Studio",en:"Free website preview · Dakra Studio"};
   const MB={es:"Hola Dakra Studio 👋\n\nVi su página web y quiero una muestra gratis de la página de mi negocio.\n\nMi negocio es: \nCiudad: \nMi teléfono: \n\n¡Gracias!",en:"Hi Dakra Studio 👋\n\nI saw your website and I'd like a free preview of a website for my business.\n\nMy business is: \nCity: \nMy phone: \n\nThanks!"};
   const mailHref=l=>"mailto:dakrastudio@gmail.com?subject="+encodeURIComponent(MS[l])+"&body="+encodeURIComponent(MB[l]);
-  function upd(){const l=sw&&sw.checked?"es":"en";document.querySelectorAll('a[href^="sms:"]').forEach(a=>a.href="sms:+19312922496?&body="+encodeURIComponent(B[l]));document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href=mailHref(l))}
-  document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="mailto:"],a[href^="sms:"]');if(!a)return;const l=sw&&sw.checked?"es":"en";a.href=a.href.startsWith("mailto:")?mailHref(l):"sms:+19312922496?&body="+encodeURIComponent(B[l])},true);
+  function upd(){const l=sw&&sw.checked?"es":"en";document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href=mailHref(l))}
+  document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;const l=sw&&sw.checked?"es":"en";a.href=mailHref(l)},true);
   upd(); if(sw)sw.addEventListener("change",upd);
   new MutationObserver(upd).observe(document.getElementById("botLog")||document.body,{childList:true,subtree:true});
 })();
