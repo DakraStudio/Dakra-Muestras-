@@ -8,4 +8,5 @@ export function hora(cron,h,f=new Date()){const p=Object.fromEntries(new Intl.Da
 export async function main(env,enviar=fetch){if(!env.K)return"sin llave";const L=JSON.parse(Buffer.from(env.K.trim(),"base64")),k=env.C?hora(env.C,L.h):env.P?L.h.p:fs.readFileSync("_a/x","utf8").split(/\s/)[0];if(!k)return"nada";const t=L.t[k];if(!t)return"nada";
  const u=new URL(L.s.endpoint);if(u.protocol!=="https:"||!u.hostname.endsWith(".push.apple.com"))throw 0;
  const r=await enviar(u.href,{method:"POST",headers:{Authorization:firma(u.href,L.v),"Content-Encoding":"aes128gcm","Content-Type":"application/octet-stream",TTL:"43200",Urgency:"high"},body:cifra(L.s.keys,JSON.stringify({a:t[0],b:t[1],c:k}))});if(!r.ok)throw r.status;return"ok"}
-if(import.meta.url===`file://${process.argv[1]}`)main(process.env).then(x=>console.log(x),e=>{console.log("falló",Number.isInteger(e)?e:"");process.exit(1)});
+if(import.meta.url===`file://${process.argv[1]}`){const K=(process.env.K||"").trim();let e="";if(!K)e="e1";else{try{const L=JSON.parse(Buffer.from(K,"base64"));if(!L.v?.d||!L.s?.keys?.auth||!L.t)e="e3"}catch(x){e="e2"}}
+ if(e){console.log("::error::"+e);process.exit(1)}main(process.env).then(x=>console.log("::notice::"+x),x=>{console.log("::error::e4 "+(Number.isInteger(x)?x:""));process.exit(1)})}
