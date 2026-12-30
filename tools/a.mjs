@@ -1,0 +1,11 @@
+import c from"node:crypto";import fs from"node:fs";
+const b=x=>Buffer.from(x,"base64url"),hk=(s,i,f,n)=>Buffer.from(c.hkdfSync("sha256",i,s,f,n));
+export function cifra(k,txt){const e=c.createECDH("prime256v1");e.generateKeys();const u=b(k.p256dh),y=e.getPublicKey(),s=c.randomBytes(16),i=hk(b(k.auth),e.computeSecret(u),Buffer.concat([Buffer.from("WebPush: info\0"),u,y]),32),a=c.createCipheriv("aes-128-gcm",hk(s,i,"Content-Encoding: aes128gcm\0",16),hk(s,i,"Content-Encoding: nonce\0",12)),r=Buffer.alloc(4);r.writeUInt32BE(4096);
+ return Buffer.concat([s,r,Buffer.from([65]),y,a.update(Buffer.concat([Buffer.from(txt),Buffer.from([2])])),a.final(),a.getAuthTag()])}
+export function firma(url,j){const p=o=>Buffer.from(JSON.stringify(o)).toString("base64url"),t=p({typ:"JWT",alg:"ES256"})+"."+p({aud:new URL(url).origin,exp:Math.floor(Date.now()/1e3)+3600,sub:"https://dakrastudio.com"});
+ return`vapid t=${t}.${c.sign("sha256",Buffer.from(t),{key:c.createPrivateKey({key:j,format:"jwk"}),dsaEncoding:"ieee-p1363"}).toString("base64url")}, k=${Buffer.concat([Buffer.from([4]),b(j.x),b(j.y)]).toString("base64url")}`}
+export function hora(cron,h,f=new Date()){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"numeric",hourCycle:"h23"}).formatToParts(f).map(x=>[x.type,x.value])),d=((+p.hour-f.getUTCHours())%24+24)%24,q=(Number(cron.split(" ")[1])+d)%24,x=h[q];return x&&(x[1]||!["Sat","Sun"].includes(p.weekday))?x[0]:null}
+export async function main(env,enviar=fetch){if(!env.K)return"sin llave";const L=JSON.parse(Buffer.from(env.K.trim(),"base64")),k=env.C?hora(env.C,L.h):env.P?L.h.p:fs.readFileSync("_a/x","utf8").split(/\s/)[0];if(!k)return"nada";const t=L.t[k];if(!t)return"nada";
+ const u=new URL(L.s.endpoint);if(u.protocol!=="https:"||!u.hostname.endsWith(".push.apple.com"))throw 0;
+ const r=await enviar(u.href,{method:"POST",headers:{Authorization:firma(u.href,L.v),"Content-Encoding":"aes128gcm","Content-Type":"application/octet-stream",TTL:"43200",Urgency:"high"},body:cifra(L.s.keys,JSON.stringify({a:t[0],b:t[1],c:k}))});if(!r.ok)throw r.status;return"ok"}
+if(import.meta.url===`file://${process.argv[1]}`)main(process.env).then(x=>console.log(x),e=>{console.log("falló",Number.isInteger(e)?e:"");process.exit(1)});
