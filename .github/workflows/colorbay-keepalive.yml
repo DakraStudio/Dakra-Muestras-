@@ -2,8 +2,9 @@
 # Corre cada 3 días y también se puede correr a mano desde la pestaña Actions.
 name: ColorBay · mantener activa la nube
 on:
-  schedule:
-    - cron: "17 14 */3 * *"
+  # En pausa desde el 29 dic 2026. Para reactivar, quitar el # de las dos líneas:
+  # schedule:
+  #   - cron: "17 14 */3 * *"
   workflow_dispatch:
 jobs:
   ping:
